@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jasveen | Professional Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0d0d0d;
+    color: white;
+}
+
+:root {
+    --gold: #d4af37;
+    --dark: #111;
+    --card: #1a1a1a;
+}
+
+section {
+    padding: 100px 10%;
+    scroll-margin-top: 80px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 7%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--gold);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+}
+
+.navbar a:hover {
+    color: var(--gold);
+}
+
+/* HOME */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-top: 130px;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 280px;
+}
+
+.hero-text h4 {
+    color: var(--gold);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.hero-text h1 {
+    font-size: 50px;
+}
+
+.hero-text h1 span {
+    color: var(--gold);
+}
+
+.hero-text h3 {
+    font-size: 24px;
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+.hero-text p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+/* PROFILE PHOTO */
+
+.profile-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-img img {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 5px solid var(--gold);
+    box-shadow: 0 0 30px rgba(212,175,55,0.4);
+}
+
+/* RESUME BUTTON */
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 30px;
+    background: var(--gold);
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* HEADINGS */
+
+.title {
+    color: var(--gold);
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+/* ABOUT */
+
+.about p {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+    line-height: 2;
+    color: #ccc;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 4px solid var(--gold);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 5px 20px rgba(212,175,55,0.15);
+}
+
+.card h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+/* SKILLS */
+
+.skills-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    background: var(--card);
+    padding: 12px 23px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    background: var(--gold);
+    color: black;
+}
+
+/* LINKS */
+
+.links {
+    text-align: center;
+}
+
+.links a {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.links a:hover {
+    background: var(--gold);
+    color: black;
+}
+
+/* CONTACT */
+
+.contact form {
+    max-width: 600px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: var(--card);
+    color: white;
+    border: 1px solid #444;
+    border-radius: 5px;
+    outline: none;
+}
+
+.contact button {
+    padding: 13px 30px;
+    background: var(--gold);
+    border: none;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #111;
+    border-top: 1px solid var(--gold);
+    color: #ccc;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .navbar ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        text-align: center;
+        justify-content: center;
+        padding-top: 180px;
+    }
+
+    .hero-text h1 {
+        font-size: 38px;
+    }
+
+    .profile-img img {
+        width: 250px;
+        height: 250px;
+    }
+
+    section {
+        padding: 90px 7%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">Jasveen</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#internship">Internship</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certificates</a></li>
+        <li><a href="#profiles">Profiles</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- HOME SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <h4>WELCOME TO MY PORTFOLIO</h4>
+
+        <h1>Hello, I'm <span>Jasveen</span></h1>
+
+        <h3>Aspiring IT Professional</h3>
+
+        <p>
+            Passionate about Software Development,
+            Data Analytics and Artificial Intelligence.
+            I enjoy learning new technologies and
+            developing innovative solutions.
+        </p>
+
+        <!-- VIEW RESUME ONLY -->
+
+        <a href="./resume.pdf"
+           class="btn"
+           target="_blank"
+           rel="noopener">
+           View Resume
+        </a>
+
+    </div>
+
+    <!-- PROFILE IMAGE -->
+
+    <div class="profile-img">
+
+        <img src="./j%20pro.png"
+             alt="Jasveen Profile Photo"
+             onerror="this.alt='Photo not found - check image filename';">
+
+    </div>
+
+</section>
+
+<!-- ABOUT ME -->
+
+<section id="about" class="about">
+
+    <h2 class="title">About Me</h2>
+
+    <p>
+        I am a final-year B.Tech Computer Science and
+        Engineering student with a strong interest in
+        Software Development, Machine Learning and
+        Data Analytics. I am passionate about learning
+        emerging technologies, improving my technical
+        skills and applying my knowledge to solve
+        real-world problems. I am looking forward to
+        starting my professional career in the IT industry.
+    </p>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <h2 class="title">Education</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>B.Tech - CSE</h3>
+            <p>Kandula Lakshumma Memorial College of Engineering for Women, Kadapa</p>
+            <p>Percentage: 76%</p>
+        </div>
+
+        <div class="card">
+            <h3>Intermediate</h3>
+            <p>Year: 2023</p>
+            <p>Percentage: 78.6%</p>
+        </div>
+
+        <div class="card">
+            <h3>SSC</h3>
+            <p>Year: 2021</p>
+            <p>Percentage: 100%</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <h2 class="title">My Skills</h2>
+
+    <div class="skills-list">
+
+        <div class="skill">Python</div>
+        <div class="skill">Java</div>
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Machine Learning</div>
+        <div class="skill">SQL</div>
+        <div class="skill">Pandas</div>
+        <div class="skill">NumPy</div>
+        <div class="skill">Communication</div>
+        <div class="skill">Problem Solving</div>
+        <div class="skill">Prompt Engineering Basics</div>
+
+    </div>
+
+</section>
+
+<!-- INTERNSHIP -->
+
+<section id="internship">
+
+    <h2 class="title">Internship</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>SmartBridge AI/ML Internship</h3>
+
+            <p>Duration: May 2026 – July 2026</p>
+
+            <p>
+                Completed the AI/ML Learning Track through
+                SmartBridge, gaining practical exposure to
+                Machine Learning concepts, data processing
+                and project development.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <h2 class="title">My Projects</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Credit Card Approval Prediction</h3>
+
+            <p>
+                Developed a Machine Learning application
+                to predict credit card approval status
+                based on applicant information.
+            </p>
+
+            <p>
+                Technologies: Python, Pandas, NumPy,
+                Logistic Regression, Decision Tree,
+                Random Forest, XGBoost and Flask.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Plantation Mini Project</h3>
+
+            <p>
+                A mini project focused on plantation
+                awareness and promoting environmental
+                sustainability.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+
+    <h2 class="title">Certifications & Achievements</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>NPTEL</h3>
+            <p>English Language For competitive Exams</p>
+        </div>
+
+        <div class="card">
+            <h3>IBM</h3>
+            <p> Introduction to prompt engineering</p>
+        </div>
+
+        <div class="card">
+            <h3>IBM</h3>
+            <p>Excel for beginners</p>
+        </div>
+
+        <div class="card">
+            <h3>SmartBridge Internship</h3>
+            <p>AI/ML Learning Track.</p>
+        </div>
+        <div class="card">
+            <h3>Algo university</h3>
+            <p>GEN-AI CAMP</p>
+        </div>
+        <div class="card">
+            <h3>Wiser</h3>
+            <p>Quantum Fundamentals</p>
+        </div>
+        <div class="card">
+            <h3>CISCO</h3>
+            <p>Python</p>
+        </div>
+
+
+    </div>
+
+</section>
+
+<!-- PROFESSIONAL PROFILES -->
+
+<section id="profiles">
+
+    <h2 class="title">Professional Profiles</h2>
+
+    <div class="links">
+
+        <a href="https://www.linkedin.com/in/jasveen-vadanapalli-499041306/"
+           target="_blank" rel="noopener">
+           LinkedIn Profile
+        </a>
+
+        <a href="https://github.com/JasveenVadanapalli-123/Jasveen-Vadanapalli-"
+           target="_blank" rel="noopener">
+           GitHub Profile
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+    <h2 class="title">Contact Me</h2>
+
+    <form action="mailto:jasveenvadanapalli@gmail.com"
+          method="post"
+          enctype="text/plain">
+
+        <input type="text"
+               name="Name"
+               placeholder="Enter Your Name"
+               required>
+
+        <input type="email"
+               name="Email"
+               placeholder="Enter Your Email"
+               required>
+
+        <textarea name="Message"
+                  rows="6"
+                  placeholder="Write Your Message"
+                  required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 Jasveen | Aspiring IT Professional</p>
+
+    <p>Designed with HTML and CSS</p>
+
+</footer>
+
+</body>
+</html>
